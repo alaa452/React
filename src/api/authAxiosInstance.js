@@ -1,14 +1,23 @@
-import axios from "axios"
+import axios from "axios";
 import useAuthStore from "../store/useAuthStore";
 import i18n from "../i18next";
 
-const token = useAuthStore.getState().token;
-
 const authAxiosInstance = axios.create({
-    baseURL: `${import.meta.env.VITE_BURL}`,
-    headers:{
-        "Accept-Language":i18n.language,
-        "Authorization": `Bearer ${token}`,
-    }
+  baseURL: import.meta.env.VITE_BURL,
 });
+
+authAxiosInstance.interceptors.request.use((config) => {
+  const token = useAuthStore.getState().token;
+
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  } else {
+    delete config.headers.Authorization;
+  }
+
+  config.headers["Accept-Language"] = i18n.language;
+
+  return config;
+});
+
 export default authAxiosInstance;

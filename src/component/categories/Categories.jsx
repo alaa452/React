@@ -1,4 +1,11 @@
-import { Box, Button, CircularProgress, Typography } from "@mui/material";
+import {
+  Box,
+  Button,
+  ButtonBase,
+  CircularProgress,
+  Typography,
+} from "@mui/material";
+import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 
 import { useNavigate } from "react-router-dom";
 import useCategories from "../../hook/useCategories";
@@ -10,6 +17,7 @@ function Categories({
 }) {
   const { data, isError, isLoading, error } = useCategories();
   const navigate = useNavigate();
+  console.log(data);
 
   const isShopVariant = variant === "shop";
 
@@ -101,17 +109,23 @@ function Categories({
   return (
     <Box
       sx={{
-        display: "flex",
-        flexDirection: isShopVariant ? "column" : "row",
-        alignItems: isShopVariant ? "stretch" : "center",
-        flexWrap: isShopVariant ? "nowrap" : "wrap",
+        display: isShopVariant ? "flex" : "grid",
+
+        flexDirection: "column",
+
+        gridTemplateColumns: {
+          xs: "repeat(2, minmax(0, 1fr))",
+          sm: "repeat(3, minmax(0, 1fr))",
+          md: "repeat(4, minmax(0, 1fr))",
+          lg: "repeat(5, minmax(0, 1fr))",
+          xl: "repeat(7, minmax(0, 1fr))",
+        },
 
         gap: isShopVariant ? "12px" : "20px",
         width: "100%",
         mt: "24px",
       }}
     >
-      {/* يظهر All فقط داخل صفحة Shop */}
       {isShopVariant && (
         <Button
           type="button"
@@ -125,15 +139,93 @@ function Categories({
       {categories.map((category) => {
         const isSelected = String(selectedCategory) === String(category.id);
 
+        if (isShopVariant) {
+          return (
+            <Button
+              key={category.id}
+              type="button"
+              onClick={() => handleCategoryClick(category.id)}
+              sx={getButtonStyles(isSelected)}
+            >
+              {category.name}
+            </Button>
+          );
+        }
+
         return (
-          <Button
+          <ButtonBase
             key={category.id}
-            type="button"
             onClick={() => handleCategoryClick(category.id)}
-            sx={getButtonStyles(isSelected)}
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "stretch",
+              width: "100%",
+              minWidth: 0,
+              border: "1px solid #E2E8F0",
+              borderRadius: "12px",
+              overflow: "hidden",
+              backgroundColor: "#FFFFFF",
+              transition: "all 0.25s ease",
+
+              "&:hover": {
+                transform: "translateY(-5px)",
+                borderColor: "#004AC6",
+                boxShadow: "0 8px 24px rgba(0,0,0,0.08)",
+
+                "& img": {
+                  transform: "scale(1.08)",
+                },
+
+                "& .category-arrow": {
+                  transform: "translateX(4px)",
+                  color: "#004AC6",
+                },
+              },
+            }}
           >
-            {category.name}
-          </Button>
+            <Box
+              component="img"
+              src={category.image}
+              alt={category.name ?? "Category"}
+              sx={{
+                display: "block",
+                width: "100%",
+                aspectRatio: "4 / 3",
+                objectFit: "contain",
+                backgroundColor: "#FFFFFF",
+                padding: "16px",
+                boxSizing: "border-box",
+              }}
+            />
+
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                padding: "16px",
+                gap: "8px",
+              }}
+            >
+              <Typography
+                sx={{
+                  fontSize: "14px",
+                  fontWeight: 600,
+                  color: "#202124",
+                }}
+              >
+                {category.name}
+              </Typography>
+              <ArrowForwardIcon
+                className="category-arrow"
+                sx={{
+                  fontSize: "18px",
+                  color: "#434655",
+                }}
+              />
+            </Box>
+          </ButtonBase>
         );
       })}
 

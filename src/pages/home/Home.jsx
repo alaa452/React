@@ -1,11 +1,10 @@
-import React from "react";
-
 import Categories from "../../component/categories/Categories";
 import Products from "../../component/products/Products";
-
+import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import {
   Box,
   Button,
+  ButtonBase,
   Container,
   Grid,
   Typography,
@@ -21,9 +20,6 @@ import returnIcon from "../../image/returnIcon.png";
 import supportCustomerIcon from "../../image/supportCustomerIcon.png";
 
 export default function Home() {
-  //here the useTranslation hook is used to get the translation function t from the i18next library. This function is then used to translate the text content of the page based on the user's selected language.
-  //useTranslation It returns an object containing translation-related things. like the t function, which is used to translate text, and other properties related to the current language and translation state.
-  //remember t is a function 
   const { t } = useTranslation();
 
   return (
@@ -43,7 +39,7 @@ export default function Home() {
               alignItems: "center",
               justifyContent: "space-between",
               marginTop: "66px",
-              py: 2,
+              py: 4,
             }}
           >
             <Box
@@ -117,7 +113,7 @@ export default function Home() {
                   sx={{
                     backgroundColor: "#004AC6",
                     color: "#fff",
-                    padding: "32px 18px",
+                    padding: "0px 18px",
                     fontSize: "14px",
                     fontWeight: "bold",
                     borderRadius: "10px",
@@ -138,7 +134,7 @@ export default function Home() {
                   sx={{
                     color: "#004AC6",
                     borderColor: "#004AC6",
-                    padding: "32px 18px",
+                    padding: "0px 18px",
                     fontSize: "14px",
                     fontWeight: "bold",
                     borderRadius: "10px",
@@ -200,18 +196,21 @@ export default function Home() {
                     alignItems: "center",
                   }}
                 >
-                  <Box
-                    component="img"
-                    src={deliveryIcon}
-                    alt="Delivery Icon"
-                  />
+                  <Box component="img" src={deliveryIcon} alt="Delivery Icon" />
 
-                  <Box>
+                  <Box
+                    sx={{
+                      display: "flex",
+                      flexDirection: "column",
+                      justifyContent: "center",
+                    }}
+                  >
                     <Typography
                       variant="h6"
                       sx={{
                         fontWeight: "bold",
                         color: "text.primary",
+                        fontSize: "16px",
                       }}
                     >
                       {t("Fast Delivery")}
@@ -221,7 +220,6 @@ export default function Home() {
                       variant="body2"
                       sx={{
                         color: "text.secondary",
-                        height: "40px !important",
                         fontSize: "14px",
                       }}
                     >
@@ -240,13 +238,15 @@ export default function Home() {
                     alignItems: "center",
                   }}
                 >
-                  <Box
-                    component="img"
-                    src={paymentIcon}
-                    alt="Payment Icon"
-                  />
+                  <Box component="img" src={paymentIcon} alt="Payment Icon" />
 
-                  <Box>
+                  <Box
+                    sx={{
+                      display: "flex",
+                      flexDirection: "column",
+                      justifyContent: "center",
+                    }}
+                  >
                     <Typography
                       variant="h6"
                       sx={{
@@ -261,7 +261,6 @@ export default function Home() {
                       variant="body2"
                       sx={{
                         color: "text.secondary",
-                        height: "40px !important",
                         fontSize: "14px",
                       }}
                     >
@@ -280,13 +279,15 @@ export default function Home() {
                     alignItems: "center",
                   }}
                 >
-                  <Box
-                    component="img"
-                    src={returnIcon}
-                    alt="Return Icon"
-                  />
+                  <Box component="img" src={returnIcon} alt="Return Icon" />
 
-                  <Box>
+                  <Box
+                    sx={{
+                      display: "flex",
+                      flexDirection: "column",
+                      justifyContent: "center",
+                    }}
+                  >
                     <Typography
                       variant="h6"
                       sx={{
@@ -301,7 +302,6 @@ export default function Home() {
                       variant="body2"
                       sx={{
                         color: "text.secondary",
-                        height: "40px !important",
                         fontSize: "14px",
                       }}
                     >
@@ -326,7 +326,13 @@ export default function Home() {
                     alt="Support Customer Icon"
                   />
 
-                  <Box>
+                  <Box
+                    sx={{
+                      display: "flex",
+                      flexDirection: "column",
+                      justifyContent: "center",
+                    }}
+                  >
                     <Typography
                       variant="h6"
                       sx={{
@@ -341,7 +347,6 @@ export default function Home() {
                       variant="body2"
                       sx={{
                         color: "text.secondary",
-                        height: "40px !important",
                         fontSize: "14px",
                       }}
                     >
@@ -382,8 +387,206 @@ export default function Home() {
                 {t("Find exactly what you're looking for")}
               </Typography>
             </Box>
-
             <Categories />
+
+            <Box
+              sx={{
+                width: "100%",
+                minHeight: {
+                  xs: "340px",
+                  md: "400px",
+                },
+
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "center",
+                alignItems: "center",
+
+                gap: "24px",
+                px: { xs: "20px", md: "48px" },
+                py: { xs: "40px", md: "56px" },
+
+                background: "linear-gradient(135deg, #004AC6, #003A9E)",
+                borderRadius: "16px",
+                mt: "32px",
+                boxSizing: "border-box",
+                textAlign: "center",
+                color: "#FFFFFF",
+              }}
+            >
+              <Typography
+                sx={{
+                  backgroundColor: "#ffffff1f",
+                  border: "1px solid #ffffff40",
+                  borderRadius: "50px",
+                  px: "16px",
+                  py: "8px",
+                  fontSize: "12px",
+                  fontWeight: 600,
+                  letterSpacing: "1.5px",
+                }}
+              >
+                EXCLUSIVE OFFERS
+              </Typography>
+
+              {/* Title */}
+              <Typography
+                variant="h2"
+                sx={{
+                  fontSize: {
+                    xs: "26px",
+                    sm: "34px",
+                    md: "42px",
+                  },
+                  fontWeight: 700,
+                  lineHeight: 1.2,
+                }}
+              >
+                Discover Exclusive Deals
+              </Typography>
+
+              {/* Description */}
+              <Typography
+                variant="body1"
+                sx={{
+                  color: "#ffffffcc",
+                  fontSize: {
+                    xs: "14px",
+                    md: "16px",
+                  },
+                  maxWidth: "600px",
+                  lineHeight: 1.8,
+                }}
+              >
+                Experience premium quality at exceptional prices.
+              </Typography>
+
+              {/* Deal Statistics */}
+              <Box
+                sx={{
+                  display: "flex",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  gap: {
+                    xs: "20px",
+                    md: "48px",
+                  },
+                  my: "8px",
+                }}
+              >
+                {/* Available Deals */}
+                <Box>
+                  <Typography
+                    variant="h3"
+                    component="p"
+                    sx={{
+                      fontSize: { xs: "32px", md: "48px" },
+                      fontWeight: 700,
+                    }}
+                  >
+                    10
+                  </Typography>
+
+                  <Typography
+                    variant="body2"
+                    sx={{
+                      fontSize: "12px",
+                      letterSpacing: "1px",
+                      color: "rgba(255,255,255,0.8)",
+                      mt: "8px",
+                    }}
+                  >
+                    AVAILABLE DEALS
+                  </Typography>
+                </Box>
+
+                {/* Vertical Divider */}
+                <Box
+                  sx={{
+                    width: "1px",
+                    height: "64px",
+                    backgroundColor: "rgba(255,255,255,0.3)",
+                    flexShrink: 0,
+                  }}
+                />
+
+                {/* Maximum Discount */}
+                <Box>
+                  <Typography
+                    variant="h3"
+                    component="p"
+                    sx={{
+                      fontSize: { xs: "32px", md: "48px" },
+                      fontWeight: 700,
+                    }}
+                  >
+                    30%
+                  </Typography>
+
+                  <Typography
+                    variant="body2"
+                    sx={{
+                      fontSize: "12px",
+                      letterSpacing: "1px",
+                      color: "#ffffffcc",
+                      mt: "8px",
+                    }}
+                  >
+                    SAVE UP TO
+                  </Typography>
+                </Box>
+              </Box>
+
+              <ButtonBase
+                sx={{
+                  backgroundColor: "#FFFFFF",
+                  color: "#004AC6",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: "12px",
+
+                  px: "28px",
+                  py: "14px",
+                  borderRadius: "10px",
+
+                  transition: "all 0.25s ease",
+
+                  "&:hover": {
+                    backgroundColor: "#F0F5FF",
+                    transform: "translateY(-3px)",
+                    boxShadow: "0 8px 24px rgba(0,0,0,0.15)",
+
+                    "& .arrow_forward": {
+                      transform: "translateX(4px)",
+                    },
+                  },
+
+                  "&.Mui-focusVisible": {
+                    outline: "2px solid white",
+                    outlineOffset: "4px",
+                  },
+                }}
+              >
+                <Typography
+                  variant="body1"
+                  sx={{
+                    fontWeight: 600,
+                    fontSize: "15px",
+                  }}
+                >
+                  Explore Deals
+                </Typography>
+
+                <ArrowForwardIcon
+                  className="arrow_forward"
+                  sx={{
+                    fontSize: "20px",
+                    transition: "transform 0.25s ease",
+                  }}
+                />
+              </ButtonBase>
+            </Box>
           </Box>
         </Box>
 

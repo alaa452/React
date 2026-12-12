@@ -8,6 +8,10 @@ function useCategories() {
 
   const getCategories = async () => {
     const response = await axiosInstance.get("/Categories", {
+      params: {
+        page: 1,
+        limit: 100,
+      },
       headers: {
         Authorization: `Bearer ${token}`,
         "Accept-Language": i18n.language,

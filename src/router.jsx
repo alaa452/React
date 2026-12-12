@@ -23,7 +23,7 @@ const router = createBrowserRouter([
     element: <MainLayout />,
     children: [
       {
-        index: true,
+        index: true,//Default Child Route
         element: <Home />,
       },
       {
