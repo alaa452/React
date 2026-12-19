@@ -61,7 +61,9 @@ function Shop() {
       return;
     }
 
-    setSearchParams(selectedCategory === null ? {} : { categoryId: selectedCategory });
+    setSearchParams(
+      selectedCategory === null ? {} : { categoryId: selectedCategory },
+    );
 
     setAppliedFilters({
       minPrice,
@@ -117,7 +119,7 @@ function Shop() {
             },
           }}
         >
-          <MuiLink            
+          <MuiLink
             component={RouterLink}
             to="/"
             underline="none"
@@ -153,7 +155,7 @@ function Shop() {
 
             flexDirection: {
               xs: "column",
-              md: "row",
+              lg: "row",
             },
           }}
         >
@@ -164,7 +166,7 @@ function Shop() {
             sx={{
               width: {
                 xs: "100%",
-                md: "360px",
+                lg: "360px",
               },
 
               flexShrink: 0,
@@ -335,9 +337,7 @@ function Shop() {
                 },
               }}
             >
-              <InputLabel id="sort-by-label">
-                {t("Sort By")}
-              </InputLabel>
+              <InputLabel id="sort-by-label">{t("Sort By")}</InputLabel>
 
               <Select
                 labelId="sort-by-label"
@@ -350,13 +350,9 @@ function Shop() {
                   <em>{t("Default")}</em>
                 </MenuItem>
 
-                <MenuItem value="name">
-                  {t("Name")}
-                </MenuItem>
+                <MenuItem value="name">{t("Name")}</MenuItem>
 
-                <MenuItem value="price">
-                  {t("Price")}
-                </MenuItem>
+                <MenuItem value="price">{t("Price")}</MenuItem>
               </Select>
             </FormControl>
 
@@ -380,9 +376,7 @@ function Shop() {
                 },
               }}
             >
-              <InputLabel id="order-label">
-                {t("Order")}
-              </InputLabel>
+              <InputLabel id="order-label">{t("Order")}</InputLabel>
 
               <Select
                 labelId="order-label"
@@ -391,13 +385,9 @@ function Shop() {
                 label={t("Order")}
                 onChange={(event) => setOrder(event.target.value)}
               >
-                <MenuItem value="asc">
-                  {t("Ascending")}
-                </MenuItem>
+                <MenuItem value="asc">{t("Ascending")}</MenuItem>
 
-                <MenuItem value="desc">
-                  {t("Descending")}
-                </MenuItem>
+                <MenuItem value="desc">{t("Descending")}</MenuItem>
               </Select>
             </FormControl>
 
@@ -434,19 +424,20 @@ function Shop() {
               sx={{
                 height: "48px",
                 borderRadius: "8px",
-                backgroundColor: "#004AC6",
+                backgroundColor: "primary.main",
+                color: "primary.contrastText",
                 textTransform: "none",
                 fontWeight: 600,
                 boxShadow: "none",
 
                 "&:hover": {
-                  backgroundColor: "#003B9E",
+                  backgroundColor: "primary.dark",
                   boxShadow: "none",
                 },
 
                 "&.Mui-disabled": {
-                  backgroundColor: "#B8C8DF",
-                  color: "#fff",
+                  backgroundColor: "action.disabledBackground",
+                  color: "action.disabled",
                 },
               }}
             >

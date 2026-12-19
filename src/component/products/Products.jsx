@@ -34,21 +34,25 @@ export default function Products({
 }) {
   const { t } = useTranslation();
 
-  const { data, isLoading, isError, error } = useProducts(selectedCategory, homeProducts === null);
+  const { data, isLoading, isError, error } = useProducts(
+    selectedCategory,
+    homeProducts === null,
+  );
 
   // Number of products currently displayed
-  const [visibleProductsCount, setVisibleProductsCount] = useState(initialLimit);
+  const [visibleProductsCount, setVisibleProductsCount] =
+    useState(initialLimit);
 
   // All products coming from API
-    const products = useMemo(
-      // ?. The optional chaining operator (?.) allows you to access the value of a property located deep within a chain of connected objects without having to explicitly validate that each reference in the chain is valid.
-      // ?? The nullish coalescing operator (??) is a logical operator that returns its right-hand side operand when its left-hand side operand is null or undefined, and otherwise returns its left-hand side operand.
-      () => homeProducts ?? data?.response?.data ?? [],
-      [homeProducts, data?.response?.data]
-    );
+  const products = useMemo(
+    // ?. The optional chaining operator (?.) allows you to access the value of a property located deep within a chain of connected objects without having to explicitly validate that each reference in the chain is valid.
+    // ?? The nullish coalescing operator (??) is a logical operator that returns its right-hand side operand when its left-hand side operand is null or undefined, and otherwise returns its left-hand side operand.
+    () => homeProducts ?? data?.response?.data ?? [],
+    [homeProducts, data?.response?.data],
+  );
 
   // Filter and sort products
-  //useMemo is a React hook that allows you to optimize the performance of your components by memoizing the result of a function 
+  //useMemo is a React hook that allows you to optimize the performance of your components by memoizing the result of a function
   // and only recomputing it when its dependencies change.
   const filteredProducts = useMemo(() => {
     const minimumPrice = minPrice === "" ? null : Number(minPrice);
@@ -80,7 +84,9 @@ export default function Products({
 
       //Sort by name
       if (sortBy === "price") {
-        comparison = Number(firstProduct.finalPrice ?? firstProduct.price) - Number(secondProduct.finalPrice ?? secondProduct.price);
+        comparison =
+          Number(firstProduct.finalPrice ?? firstProduct.price) -
+          Number(secondProduct.finalPrice ?? secondProduct.price);
       }
 
       //
@@ -99,9 +105,10 @@ export default function Products({
   }, [products, minPrice, maxPrice, sortBy, order]);
 
   //Products currently displayed after filtering
-  const displayedProducts = homeProducts === null
-    ? filteredProducts.slice(0, visibleProductsCount)
-    : filteredProducts;
+  const displayedProducts =
+    homeProducts === null
+      ? filteredProducts.slice(0, visibleProductsCount)
+      : filteredProducts;
 
   // Are there any additional products?
   const hasMoreProducts = visibleProductsCount < filteredProducts.length;
@@ -306,7 +313,7 @@ export default function Products({
                         md: "240px",
                       },
                       overflow: "hidden",
-                      backgroundColor: "#FFFFFF",
+                      backgroundColor: "background.paper",
 
                       display: "flex",
                       alignItems: "center",
@@ -345,7 +352,12 @@ export default function Products({
                     }}
                   >
                     {Number(product.discount) > 0 && (
-                      <Chip label={`-${product.discount}%`} size="small" color="error" sx={{ alignSelf: "flex-start" }} />
+                      <Chip
+                        label={`-${product.discount}%`}
+                        size="small"
+                        color="error"
+                        sx={{ alignSelf: "flex-start" }}
+                      />
                     )}
                     <Typography
                       component="h3"
@@ -366,8 +378,15 @@ export default function Products({
                     </Typography>
 
                     {product.rate != null && (
-                      <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                        <Rating value={Number(product.rate) || 0} precision={0.5} readOnly size="small" />
+                      <Box
+                        sx={{ display: "flex", alignItems: "center", gap: 1 }}
+                      >
+                        <Rating
+                          value={Number(product.rate) || 0}
+                          precision={0.5}
+                          readOnly
+                          size="small"
+                        />
                         <Typography variant="body2" color="text.secondary">
                           ({product.reviewsCount ?? 0})
                         </Typography>
@@ -383,21 +402,26 @@ export default function Products({
                       }}
                     >
                       <Box>
-                      <Typography
-                        component="span"
-                        sx={{
-                          fontSize: "22px",
-                          fontWeight: 700,
-                          color: "#004AC6",
-                        }}
-                      >
-                        ${product.finalPrice ?? product.price}
-                      </Typography>
-                      {Number(product.discount) > 0 && product.finalPrice != null && (
-                        <Typography variant="body2" color="text.secondary" sx={{ textDecoration: "line-through" }}>
-                          ${product.price}
+                        <Typography
+                          component="span"
+                          sx={{
+                            fontSize: "22px",
+                            fontWeight: 700,
+                            color: "#004AC6",
+                          }}
+                        >
+                          ${product.finalPrice ?? product.price}
                         </Typography>
-                      )}
+                        {Number(product.discount) > 0 &&
+                          product.finalPrice != null && (
+                            <Typography
+                              variant="body2"
+                              color="text.secondary"
+                              sx={{ textDecoration: "line-through" }}
+                            >
+                              ${product.price}
+                            </Typography>
+                          )}
                       </Box>
 
                       <Typography

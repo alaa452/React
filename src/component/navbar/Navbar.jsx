@@ -47,13 +47,11 @@ export default function Navbar({ mode, handleTheme }) {
   };
 
   const handleLanguage = () => {
-    const newLanguage =
-      i18n.language === "en" ? "ar" : "en";
+    const newLanguage = i18n.language === "en" ? "ar" : "en";
 
     i18n.changeLanguage(newLanguage);
 
-    document.documentElement.dir =
-      newLanguage === "ar" ? "rtl" : "ltr";
+    document.documentElement.dir = newLanguage === "ar" ? "rtl" : "ltr";
 
     document.documentElement.lang = newLanguage;
   };
@@ -66,9 +64,7 @@ export default function Navbar({ mode, handleTheme }) {
   };
 
   const isActive = (path) => {
-    return location.pathname === path
-      ? "nav-link active"
-      : "nav-link";
+    return location.pathname === path ? "nav-link active" : "nav-link";
   };
 
   return (
@@ -209,11 +205,7 @@ export default function Navbar({ mode, handleTheme }) {
                 },
               }}
             >
-              {mode === "light" ? (
-                <DarkModeIcon />
-              ) : (
-                <LightModeIcon />
-              )}
+              {mode === "light" ? <DarkModeIcon /> : <LightModeIcon />}
             </IconButton>
 
             {/* Language */}
@@ -281,7 +273,9 @@ export default function Navbar({ mode, handleTheme }) {
             gap: 2,
 
             position: "absolute",
-            top: "70px",
+            top: "100%",
+            maxHeight: "80dvh",
+            overflowY: "auto",
             left: 0,
 
             width: "100%",
@@ -382,11 +376,7 @@ export default function Navbar({ mode, handleTheme }) {
                 color: "text.secondary",
               }}
             >
-              {mode === "light" ? (
-                <DarkModeIcon />
-              ) : (
-                <LightModeIcon />
-              )}
+              {mode === "light" ? <DarkModeIcon /> : <LightModeIcon />}
             </IconButton>
 
             <IconButton

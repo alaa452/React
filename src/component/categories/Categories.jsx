@@ -10,14 +10,15 @@ import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import useCategories from "../../hook/useCategories";
-
 function Categories({
   variant = "default",
   homeCategories = null,
   selectedCategory = null,
   onSelectCategory,
 }) {
-  const { data, isError, isLoading, error } = useCategories(homeCategories === null);
+  const { data, isError, isLoading, error } = useCategories(
+    homeCategories === null,
+  );
   const navigate = useNavigate();
   const { t } = useTranslation();
 
@@ -69,6 +70,7 @@ function Categories({
 
   const getButtonStyles = (isSelected = false) => ({
     width: isShopVariant ? "100%" : "auto",
+
     minWidth: isShopVariant ? "100%" : "110px",
 
     justifyContent: isShopVariant ? "flex-start" : "center",
@@ -83,27 +85,22 @@ function Categories({
     lineHeight: "20px",
     fontWeight: 500,
 
-    color: isShopVariant ? (isSelected ? "#FFFFFF" : "#434655") : "#FFFFFF",
+    color: isSelected ? "primary.contrastText" : "text.primary",
 
-    backgroundColor: isShopVariant
-      ? isSelected
-        ? "#004AC6"
-        : "#F5F6F8"
-      : "#434655",
+    backgroundColor: isSelected ? "primary.main" : "background.default",
 
-    border: isShopVariant
-      ? isSelected
-        ? "1px solid #004AC6"
-        : "1px solid #E2E8F0"
-      : "1px solid #434655",
+    border: "1px solid",
+
+    borderColor: isSelected ? "primary.main" : "divider",
 
     transition:
       "background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease",
 
     "&:hover": {
-      backgroundColor: "#004AC6",
-      borderColor: "#004AC6",
-      color: "#FFFFFF",
+      backgroundColor: "primary.main",
+      borderColor: "primary.main",
+      color: "primary.contrastText",
+
       transform: isShopVariant ? "translateX(4px)" : "translateY(-2px)",
     },
   });
@@ -164,7 +161,8 @@ function Categories({
               alignItems: "stretch",
               width: "100%",
               minWidth: 0,
-              border: "1px solid #E2E8F0",
+              border: "1px solid",
+              borderColor: "divider",
               borderRadius: "12px",
               overflow: "hidden",
               backgroundColor: "background.paper",
@@ -181,7 +179,7 @@ function Categories({
 
                 "& .category-arrow": {
                   transform: "translateX(4px)",
-                  color: "#004AC6",
+                  color: "text.primary",
                 },
               },
             }}
@@ -196,7 +194,7 @@ function Categories({
                 width: "100%",
                 aspectRatio: "4 / 3",
                 objectFit: "contain",
-                backgroundColor: "#FFFFFF",
+                backgroundColor: "background.paper",
                 padding: "16px",
                 boxSizing: "border-box",
               }}
@@ -220,7 +218,12 @@ function Categories({
               >
                 {category.name}
                 {category.productsCount != null && (
-                  <Typography component="span" display="block" color="text.secondary" fontSize="12px">
+                  <Typography
+                    component="span"
+                    display="block"
+                    color="text.secondary"
+                    fontSize="12px"
+                  >
                     {category.productsCount} {t("Products")}
                   </Typography>
                 )}
@@ -229,7 +232,7 @@ function Categories({
                 className="category-arrow"
                 sx={{
                   fontSize: "18px",
-                  color: "#434655",
+                  color: "text.secondary",
                 }}
               />
             </Box>
@@ -240,7 +243,7 @@ function Categories({
       {categories.length === 0 && (
         <Typography
           sx={{
-            color: "#434655",
+            color: "text.secondary",
             fontSize: "14px",
           }}
         >

@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import {
+  Alert,
   Box,
   Button,
   CircularProgress,
@@ -17,6 +18,7 @@ import { useNavigate } from "react-router-dom";
 
 function ForgotPassword() {
   const navigate = useNavigate();
+
   const [email, setEmail] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -36,12 +38,9 @@ function ForgotPassword() {
     try {
       setIsSubmitting(true);
 
-      await axios.post(
-        `${import.meta.env.VITE_BURL}/auth/Account/SendCode`,
-        {
-          email: email,
-        },
-      );
+      await axios.post(`${import.meta.env.VITE_BURL}/auth/Account/SendCode`, {
+        email: email,
+      });
 
       navigate("/reset-password", {
         state: {
@@ -65,11 +64,14 @@ function ForgotPassword() {
       sx={{
         minHeight: "calc(100vh - 70px)",
         mt: "70px",
+
         py: {
           xs: "40px",
           md: "70px",
         },
-        backgroundColor: "#F7F9FC",
+
+        backgroundColor: "background.default",
+
         display: "flex",
         alignItems: "center",
       }}
@@ -80,16 +82,24 @@ function ForgotPassword() {
             width: "100%",
             maxWidth: "460px",
             mx: "auto",
+
             p: {
               xs: "24px",
               sm: "40px",
             },
-            backgroundColor: "#FFFFFF",
-            border: "1px solid #E2E8F0",
+
+            backgroundColor: "background.paper",
+
+            border: "1px solid",
+            borderColor: "divider",
+
             borderRadius: "16px",
+
             boxShadow: "0 12px 35px rgba(0, 0, 0, 0.08)",
           }}
         >
+          {/* Header */}
+
           <Box
             sx={{
               textAlign: "center",
@@ -99,11 +109,13 @@ function ForgotPassword() {
             <Typography
               component="h1"
               sx={{
-                color: "#202124",
+                color: "text.primary",
+
                 fontSize: {
                   xs: "27px",
                   sm: "32px",
                 },
+
                 fontWeight: 700,
               }}
             >
@@ -113,7 +125,7 @@ function ForgotPassword() {
             <Typography
               sx={{
                 mt: "10px",
-                color: "#434655",
+                color: "text.secondary",
                 fontSize: "15px",
                 lineHeight: "23px",
               }}
@@ -123,46 +135,37 @@ function ForgotPassword() {
             </Typography>
           </Box>
 
+          {/* Error Message */}
+
           {errorMessage && (
-            <Box
+            <Alert
+              severity="error"
               sx={{
                 mb: "20px",
-                p: "12px",
-                backgroundColor: "#FFF1F2",
-                border: "1px solid #FECDD3",
                 borderRadius: "8px",
+                fontSize: "14px",
               }}
             >
-              <Typography
-                sx={{
-                  color: "#DC2626",
-                  fontSize: "14px",
-                }}
-              >
-                {errorMessage}
-              </Typography>
-            </Box>
+              {errorMessage}
+            </Alert>
           )}
+
+          {/* Success Message */}
+
           {successMessage && (
-            <Box
+            <Alert
+              severity="success"
               sx={{
                 mb: "20px",
-                p: "12px",
-                backgroundColor: "#F0FDF4",
-                border: "1px solid #BBF7D0",
                 borderRadius: "8px",
+                fontSize: "14px",
               }}
             >
-              <Typography
-                sx={{
-                  color: "#15803D",
-                  fontSize: "14px",
-                }}
-              >
-                {successMessage}
-              </Typography>
-            </Box>
+              {successMessage}
+            </Alert>
           )}
+
+          {/* Form */}
 
           <Box
             component="form"
@@ -181,20 +184,26 @@ function ForgotPassword() {
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               fullWidth
-              sx={{
+              sx={(theme) => ({
                 "& .MuiOutlinedInput-root": {
                   height: "52px",
                   borderRadius: "8px",
 
                   "&.Mui-focused fieldset": {
-                    borderColor: "#004AC6",
+                    borderColor:
+                      theme.palette.mode === "dark"
+                        ? "#90CAF9"
+                        : theme.palette.primary.main,
                   },
                 },
 
                 "& .MuiInputLabel-root.Mui-focused": {
-                  color: "#004AC6",
+                  color:
+                    theme.palette.mode === "dark"
+                      ? "#90CAF9"
+                      : theme.palette.primary.main,
                 },
-              }}
+              })}
             />
 
             <Button
@@ -205,41 +214,41 @@ function ForgotPassword() {
               sx={{
                 height: "50px",
                 borderRadius: "8px",
-                backgroundColor: "#004AC6",
+
+                backgroundColor: "primary.main",
+                color: "primary.contrastText",
+
                 textTransform: "none",
                 fontSize: "16px",
                 fontWeight: 600,
                 boxShadow: "none",
 
                 "&:hover": {
-                  backgroundColor: "#003B9E",
+                  backgroundColor: "primary.dark",
                   boxShadow: "none",
                 },
 
                 "&.Mui-disabled": {
-                  backgroundColor: "#AFC4E8",
-                  color: "#FFFFFF",
+                  backgroundColor: "action.disabledBackground",
+                  color: "action.disabled",
                 },
               }}
             >
               {isSubmitting ? (
-                <CircularProgress
-                  size={23}
-                  sx={{
-                    color: "#FFFFFF",
-                  }}
-                />
+                <CircularProgress size={23} color="inherit" />
               ) : (
                 "Send Reset Link"
               )}
             </Button>
           </Box>
 
+          {/* Back to Login */}
+
           <Typography
             sx={{
               mt: "28px",
               textAlign: "center",
-              color: "#434655",
+              color: "text.secondary",
               fontSize: "14px",
             }}
           >
@@ -248,14 +257,18 @@ function ForgotPassword() {
               component={RouterLink}
               to="/login"
               underline="none"
-              sx={{
-                color: "#004AC6",
+              sx={(theme) => ({
+                color:
+                  theme.palette.mode === "dark"
+                    ? "#90CAF9"
+                    : theme.palette.primary.main,
+
                 fontWeight: 600,
 
                 "&:hover": {
                   textDecoration: "underline",
                 },
-              }}
+              })}
             >
               Back to Login
             </Link>

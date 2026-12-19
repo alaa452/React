@@ -186,8 +186,8 @@ function Checkout() {
               {t("Your Order")}
             </Typography>
 
-            <TableContainer>
-              <Table>
+            <TableContainer sx={{ overflowX: "auto" }}>
+              <Table sx={{ minWidth: 450 }}>
                 <TableHead>
                   <TableRow
                     sx={{

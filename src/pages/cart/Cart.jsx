@@ -261,8 +261,9 @@ export default function Cart() {
 
                     flexDirection: {
                       xs: "column",
-                      sm: "row",
+                      md: "row",
                     },
+                    flexWrap: "wrap",
 
                     justifyContent: "space-between",
                     gap: "20px",
@@ -292,10 +293,17 @@ export default function Cart() {
                       gap: "16px",
                     }}
                   >
-                    <Box component="img" src={item.productImage} alt={item.productName} sx={{
-                      maxHeight:"80px",
-                      minWidth:"80px",
-                    }}/>
+                    <Box
+                      component="img"
+                      src={item.productImage}
+                      alt={item.productName}
+                      sx={{
+                        width: "80px",
+                        height: "80px",
+                        objectFit: "contain",
+                        flexShrink: 0,
+                      }}
+                    />
                     <Box>
                       <Typography
                         component="h2"

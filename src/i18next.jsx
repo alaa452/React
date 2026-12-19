@@ -35,6 +35,21 @@ i18n
           "Featured Products": "Featured Products",
           "Explore Our Products": "Explore Our Products",
           "New Season Arrivals": "New Season Arrivals",
+          "Failed to load home": "Failed to load home",
+          "Try Again": "Try Again",
+          Previous: "Previous",
+          Next: "Next",
+          "EXCLUSIVE OFFERS": "EXCLUSIVE OFFERS",
+          "Discover Exclusive Deals": "Discover Exclusive Deals",
+          "Experience premium quality at exceptional prices.":
+            "Experience premium quality at exceptional prices.",
+          "AVAILABLE DEALS": "AVAILABLE DEALS",
+          "SAVE UP TO": "SAVE UP TO",
+          "Explore Deals": "Explore Deals",
+          Deals: "Deals",
+          "Best Sellers": "Best Sellers",
+          "Top Rated": "Top Rated",
+          "View All": "View All",
 
           "Everything You Need": "Everything You Need,",
 
@@ -203,6 +218,10 @@ i18n
           "Cookie Policy": "Cookie Policy",
           Accessibility: "Accessibility",
           Copyright: "© 2026 KnowledgeShop. All rights reserved.",
+          "No categories available": "No categories available",
+          "No products found": "No products found",
+          "Try changing the selected category or price range.":
+            "Try changing the selected category or price range.",
         },
       },
 
@@ -234,7 +253,21 @@ i18n
           "Featured Products": "المنتجات المميزة",
           "Explore Our Products": "استكشف منتجاتنا",
           "New Season Arrivals": "وصل حديثاً لهذا الموسم",
-
+          "Failed to load home": "فشل تحميل الصفحة الرئيسية",
+          "Try Again": "حاول مرة أخرى",
+          Previous: "السابق",
+          Next: "التالي",
+          "EXCLUSIVE OFFERS": "عروض حصرية",
+          "Discover Exclusive Deals": "اكتشف العروض الحصرية",
+          "Experience premium quality at exceptional prices.":
+            "استمتع بجودة عالية بأسعار استثنائية.",
+          "AVAILABLE DEALS": "العروض المتاحة",
+          "SAVE UP TO": "وفر حتى",
+          "Explore Deals": "استكشف العروض",
+          Deals: "العروض",
+          "Best Sellers": "الأكثر مبيعاً",
+          "Top Rated": "الأعلى تقييماً",
+          "View All": "عرض الكل",
           "Everything You Need": "كل ما تحتاجه،",
 
           "All in One Place": "في مكان واحد",
@@ -398,6 +431,10 @@ i18n
           "Cookie Policy": "سياسة ملفات الارتباط",
           Accessibility: "إمكانية الوصول",
           Copyright: "© 2026 متجر المعرفة. جميع الحقوق محفوظة.",
+          "No categories available": "لا توجد فئات متاحة",
+          "No products found": "لا توجد منتجات",
+          "Try changing the selected category or price range.":
+            "حاول تغيير الفئة المحددة أو نطاق السعر.",
         },
       },
     },

@@ -623,6 +623,8 @@ one image will be displayed.
           <Tabs
             value={selectedTab}
             onChange={(event, newValue) => setSelectedTab(newValue)}
+            variant="scrollable"
+            scrollButtons="auto"
             sx={{
               borderBottom: "1px solid #E2E8F0",
 
