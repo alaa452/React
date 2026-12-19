@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 
 import {
   Box,
@@ -8,6 +8,8 @@ import {
   CardMedia,
   CircularProgress,
   Grid,
+  Chip,
+  Rating,
   Typography,
 } from "@mui/material";
 
@@ -18,6 +20,7 @@ import useProducts from "../../hook/useProducts";
 
 export default function Products({
   showHeader = true,
+  homeProducts = null,
   showMoreButton = true,
   initialLimit = 4,
   productsPerClick = 4,
@@ -31,23 +34,17 @@ export default function Products({
 }) {
   const { t } = useTranslation();
 
-  const { data, isLoading, isError, error } = useProducts();
+  const { data, isLoading, isError, error } = useProducts(selectedCategory, homeProducts === null);
 
   // Number of products currently displayed
-  const [visibleProductsCount, setVisibleProductsCount] =
-    useState(initialLimit);
-
-  // When changing any filter, we reset the number of products to the first count.
-  useEffect(() => {
-    setVisibleProductsCount(initialLimit);
-  }, [selectedCategory, minPrice, maxPrice, sortBy, order, initialLimit]);
+  const [visibleProductsCount, setVisibleProductsCount] = useState(initialLimit);
 
   // All products coming from API
     const products = useMemo(
       // ?. The optional chaining operator (?.) allows you to access the value of a property located deep within a chain of connected objects without having to explicitly validate that each reference in the chain is valid.
       // ?? The nullish coalescing operator (??) is a logical operator that returns its right-hand side operand when its left-hand side operand is null or undefined, and otherwise returns its left-hand side operand.
-      () => data?.response?.data ?? [],
-      [data?.response?.data]
+      () => homeProducts ?? data?.response?.data ?? [],
+      [homeProducts, data?.response?.data]
     );
 
   // Filter and sort products
@@ -59,24 +56,7 @@ export default function Products({
     const maximumPrice = maxPrice === "" ? null : Number(maxPrice);
 
     const result = products.filter((product) => {
-      /*
-       We attempt to obtain the classification number in more than one format,
-
-depending on the format of the data coming from the API.
-      */
-      const productCategoryId =
-        product.categoryId ??
-        product.categoryID ??
-        product.category?.id ??
-        product.category?.categoryId ??
-        product.category?.categoryID;
-
-      const productPrice = Number(product.price);
-
-      // Filtering the classification
-      const matchesCategory =
-        selectedCategory === null ||
-        String(productCategoryId) === String(selectedCategory);
+      const productPrice = Number(product.finalPrice ?? product.price);
 
       // فلترة أقل سعر
       const matchesMinPrice =
@@ -86,7 +66,7 @@ depending on the format of the data coming from the API.
       const matchesMaxPrice =
         maximumPrice === null || productPrice <= maximumPrice;
 
-      return matchesCategory && matchesMinPrice && matchesMaxPrice;
+      return matchesMinPrice && matchesMaxPrice;
     });
 
     //We copy the array before sorting it.
@@ -100,7 +80,7 @@ depending on the format of the data coming from the API.
 
       //Sort by name
       if (sortBy === "price") {
-        comparison = Number(firstProduct.price) - Number(secondProduct.price);
+        comparison = Number(firstProduct.finalPrice ?? firstProduct.price) - Number(secondProduct.finalPrice ?? secondProduct.price);
       }
 
       //
@@ -116,10 +96,12 @@ depending on the format of the data coming from the API.
 
       return order === "desc" ? -comparison : comparison;
     });
-  }, [products, selectedCategory, minPrice, maxPrice, sortBy, order]);
+  }, [products, minPrice, maxPrice, sortBy, order]);
 
   //Products currently displayed after filtering
-  const displayedProducts = filteredProducts.slice(0, visibleProductsCount);
+  const displayedProducts = homeProducts === null
+    ? filteredProducts.slice(0, visibleProductsCount)
+    : filteredProducts;
 
   // Are there any additional products?
   const hasMoreProducts = visibleProductsCount < filteredProducts.length;
@@ -132,7 +114,7 @@ depending on the format of the data coming from the API.
   };
 
   // Loading status
-  if (isLoading) {
+  if (homeProducts === null && isLoading) {
     return (
       <Box
         sx={{
@@ -153,7 +135,7 @@ depending on the format of the data coming from the API.
   }
 
   // Error status
-  if (isError) {
+  if (homeProducts === null && isError) {
     return (
       <Box
         sx={{
@@ -215,7 +197,7 @@ depending on the format of the data coming from the API.
                 md: "40px",
               },
               letterSpacing: "0.64px",
-              color: "#text.primary",
+              color: "text.primary",
             }}
           >
             {t("Products")}
@@ -256,12 +238,12 @@ depending on the format of the data coming from the API.
         >
           <Typography
             sx={{
-              color: "#text.primary",
+              color: "text.primary",
               fontSize: "18px",
               fontWeight: 700,
             }}
           >
-            No products found
+            {t("No products found")}
           </Typography>
 
           <Typography
@@ -270,7 +252,7 @@ depending on the format of the data coming from the API.
               fontSize: "14px",
             }}
           >
-            Try changing the selected category or price range.
+            {t("Try changing the selected category or price range.")}
           </Typography>
         </Box>
       ) : (
@@ -284,7 +266,7 @@ depending on the format of the data coming from the API.
                   xs: 12,
                   sm: 6,
                   md: 6,
-                  lg: 4,
+                  lg: homeProducts === null ? 4 : 3,
                 }}
               >
                 <Card
@@ -338,6 +320,7 @@ depending on the format of the data coming from the API.
                       component="img"
                       image={product.image}
                       alt={product.name}
+                      loading="lazy"
                       sx={{
                         width: "100%",
                         height: "100%",
@@ -361,6 +344,9 @@ depending on the format of the data coming from the API.
                       },
                     }}
                   >
+                    {Number(product.discount) > 0 && (
+                      <Chip label={`-${product.discount}%`} size="small" color="error" sx={{ alignSelf: "flex-start" }} />
+                    )}
                     <Typography
                       component="h3"
                       sx={{
@@ -368,7 +354,7 @@ depending on the format of the data coming from the API.
                         fontSize: "17px",
                         fontWeight: 700,
                         lineHeight: 1.4,
-                        color: "#text.primary",
+                        color: "text.primary",
 
                         display: "-webkit-box",
                         WebkitBoxOrient: "vertical",
@@ -379,6 +365,14 @@ depending on the format of the data coming from the API.
                       {product.name}
                     </Typography>
 
+                    {product.rate != null && (
+                      <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                        <Rating value={Number(product.rate) || 0} precision={0.5} readOnly size="small" />
+                        <Typography variant="body2" color="text.secondary">
+                          ({product.reviewsCount ?? 0})
+                        </Typography>
+                      </Box>
+                    )}
                     <Box
                       sx={{
                         mt: "auto",
@@ -388,6 +382,7 @@ depending on the format of the data coming from the API.
                         gap: "12px",
                       }}
                     >
+                      <Box>
                       <Typography
                         component="span"
                         sx={{
@@ -396,8 +391,14 @@ depending on the format of the data coming from the API.
                           color: "#004AC6",
                         }}
                       >
-                        ${product.price}
+                        ${product.finalPrice ?? product.price}
                       </Typography>
+                      {Number(product.discount) > 0 && product.finalPrice != null && (
+                        <Typography variant="body2" color="text.secondary" sx={{ textDecoration: "line-through" }}>
+                          ${product.price}
+                        </Typography>
+                      )}
+                      </Box>
 
                       <Typography
                         component="span"
@@ -407,7 +408,7 @@ depending on the format of the data coming from the API.
                           color: "#004AC6",
                         }}
                       >
-                        View Details
+                        {t("View Details")}
                       </Typography>
                     </Box>
                   </CardContent>
@@ -447,7 +448,7 @@ depending on the format of the data coming from the API.
                   },
                 }}
               >
-                Show More
+                {t("Show More")}
               </Button>
             </Box>
           )}

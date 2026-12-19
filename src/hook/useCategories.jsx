@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import axiosInstance from "../api/axiosInstance";
 
-function useCategories() {
+function useCategories(enabled = true) {
   const { i18n } = useTranslation();
   const token = localStorage.getItem("accessToken");
 
@@ -12,10 +12,7 @@ function useCategories() {
         page: 1,
         limit: 100,
       },
-      headers: {
-        Authorization: `Bearer ${token}`,
-        "Accept-Language": i18n.language,
-      },
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
     });
 
     return response.data;
@@ -24,6 +21,7 @@ function useCategories() {
   return useQuery({
     queryKey: ["categories", i18n.language],
     queryFn: getCategories,
+    enabled: enabled,
     staleTime: 1000 * 60 * 5,
   });
 }

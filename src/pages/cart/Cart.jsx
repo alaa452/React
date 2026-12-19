@@ -27,21 +27,13 @@ export default function Cart() {
 
   const { t } = useTranslation();
 
-
   const { data, isLoading, isError, error } = useCart();
 
-  const {
-    mutate: removeFromCart,
-    isPending: isRemoving,
-  } = useRemoveFromCart();
+  const { mutate: removeFromCart, isPending: isRemoving } = useRemoveFromCart();
 
-  const {
-    mutate: updateCartItem,
-    isPending: isUpdating,
-  } = useUpdateCartItem();
+  const { mutate: updateCartItem, isPending: isUpdating } = useUpdateCartItem();
 
   const cartItems = data?.items ?? [];
-
   const cartTotal = cartItems.reduce((total, item) => {
     return total + item.totalPrice;
   }, 0);
@@ -51,9 +43,7 @@ export default function Cart() {
   };
 
   const handleUpdateCartItem = (productId, action) => {
-    const selectedItem = cartItems.find(
-      (item) => item.productId === productId,
-    );
+    const selectedItem = cartItems.find((item) => item.productId === productId);
 
     if (!selectedItem) {
       return;
@@ -150,7 +140,8 @@ export default function Cart() {
               fontSize: "15px",
             }}
           >
-            {t("Review your products before checkout")}\\get the translate from i18next file
+            {t("Review your products before checkout")}\\get the translate from
+            i18next file
           </Typography>
         </Box>
 
@@ -292,29 +283,42 @@ export default function Cart() {
                   <Box
                     sx={{
                       flexGrow: 1,
+                      display: "flex",
+                      alignItems: {
+                        xs: "flex-start",
+                        sm: "center",
+                      },
+
+                      gap: "16px",
                     }}
                   >
-                    <Typography
-                      component="h2"
-                      sx={{
-                        fontSize: "17px",
-                        fontWeight: 700,
-                        color: "text.primary",
-                      }}
-                    >
-                      {item.productName}
-                    </Typography>
+                    <Box component="img" src={item.productImage} alt={item.productName} sx={{
+                      maxHeight:"80px",
+                      minWidth:"80px",
+                    }}/>
+                    <Box>
+                      <Typography
+                        component="h2"
+                        sx={{
+                          fontSize: "17px",
+                          fontWeight: 700,
+                          color: "text.primary",
+                        }}
+                      >
+                        {item.productName}
+                      </Typography>
 
-                    <Typography
-                      sx={{
-                        mt: "6px",
-                        color: "#004AC6",
-                        fontSize: "17px",
-                        fontWeight: 700,
-                      }}
-                    >
-                      {formatPrice(item.price)}
-                    </Typography>
+                      <Typography
+                        sx={{
+                          mt: "6px",
+                          color: "#004AC6",
+                          fontSize: "17px",
+                          fontWeight: 700,
+                        }}
+                      >
+                        {formatPrice(item.price)}
+                      </Typography>
+                    </Box>
                   </Box>
 
                   <Box
@@ -328,10 +332,7 @@ export default function Cart() {
                       size="small"
                       disabled={item.count <= 1 || isUpdating}
                       onClick={() =>
-                        handleUpdateCartItem(
-                          item.productId,
-                          "decrement",
-                        )
+                        handleUpdateCartItem(item.productId, "decrement")
                       }
                       sx={{
                         width: "36px",
@@ -367,10 +368,7 @@ export default function Cart() {
                       size="small"
                       disabled={isUpdating}
                       onClick={() =>
-                        handleUpdateCartItem(
-                          item.productId,
-                          "increment",
-                        )
+                        handleUpdateCartItem(item.productId, "increment")
                       }
                       sx={{
                         width: "36px",
@@ -423,15 +421,10 @@ export default function Cart() {
                     type="button"
                     color="error"
                     disabled={isRemoving}
-                    onClick={() =>
-                      removeFromCart(item.productId)
-                    }
+                    onClick={() => removeFromCart(item.productId)}
                     startIcon={
                       isRemoving ? (
-                        <CircularProgress
-                          size={16}
-                          color="inherit"
-                        />
+                        <CircularProgress size={16} color="inherit" />
                       ) : (
                         <DeleteOutlineIcon />
                       )

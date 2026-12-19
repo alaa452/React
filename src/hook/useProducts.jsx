@@ -2,22 +2,21 @@ import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import axiosInstance from '../api/axiosInstance';
 
-function useProducts() {
+function useProducts(categoryId = null, enabled = true,limit = 10, sectionLimit = 8) {
   const { i18n } = useTranslation();
 
   const getProducts = async () => {
     const response = await axiosInstance.get('/Products', {
-      headers: {
-        'Accept-Language': i18n.language,
-      },
+      params: { categoryId, limit, sectionLimit },
     });
 
     return response.data;
   };
 
   return useQuery({
-    queryKey: ['products', i18n.language],
+    queryKey: ['products', i18n.language, categoryId, limit, sectionLimit],
     queryFn: getProducts,
+    enabled: enabled,
     staleTime: 1000 * 60 * 5,
   });
 }

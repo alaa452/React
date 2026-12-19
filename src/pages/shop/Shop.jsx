@@ -16,7 +16,7 @@ import {
 
 import NavigateNextIcon from "@mui/icons-material/NavigateNext";
 
-import { Link as RouterLink } from "react-router-dom";
+import { Link as RouterLink, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import Categories from "../../component/categories/Categories";
@@ -24,21 +24,29 @@ import Products from "../../component/products/Products";
 
 function Shop() {
   const { t } = useTranslation();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const categoryId = searchParams.get("categoryId");
 
   //useState it lets a component remember a value, and when that value changes, React updates the screen.
-  const [selectedCategory, setSelectedCategory] = useState(null);
+  const [selectedCategory, setSelectedCategory] = useState(categoryId);
   const [minPrice, setMinPrice] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
   const [sortBy, setSortBy] = useState("");
   const [order, setOrder] = useState("asc");
 
   const [appliedFilters, setAppliedFilters] = useState({
-    selectedCategory: null,
     minPrice: "",
     maxPrice: "",
     sortBy: "",
     order: "asc",
   });
+
+  // Update the selected category when the URL changes.
+  const [previousCategoryId, setPreviousCategoryId] = useState(categoryId);
+  if (previousCategoryId !== categoryId) {
+    setPreviousCategoryId(categoryId);
+    setSelectedCategory(categoryId);
+  }
 
   const minPriceNumber = minPrice === "" ? null : Number(minPrice);
   const maxPriceNumber = maxPrice === "" ? null : Number(maxPrice);
@@ -53,8 +61,9 @@ function Shop() {
       return;
     }
 
+    setSearchParams(selectedCategory === null ? {} : { categoryId: selectedCategory });
+
     setAppliedFilters({
-      selectedCategory,
       minPrice,
       maxPrice,
       sortBy,
@@ -63,6 +72,7 @@ function Shop() {
   };
 
   const handleClearFilters = () => {
+    setSearchParams({});
     setSelectedCategory(null);
     setMinPrice("");
     setMaxPrice("");
@@ -70,7 +80,6 @@ function Shop() {
     setOrder("asc");
 
     setAppliedFilters({
-      selectedCategory: null,
       minPrice: "",
       maxPrice: "",
       sortBy: "",
@@ -497,11 +506,12 @@ function Shop() {
             </Box>
 
             <Products
+              key={JSON.stringify([categoryId, appliedFilters])}
               showHeader={false}
               initialLimit={2}
               productsPerClick={4}
               showMoreButton
-              selectedCategory={appliedFilters.selectedCategory}
+              selectedCategory={categoryId}
               minPrice={appliedFilters.minPrice}
               maxPrice={appliedFilters.maxPrice}
               sortBy={appliedFilters.sortBy}

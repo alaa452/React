@@ -8,20 +8,22 @@ import {
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import useCategories from "../../hook/useCategories";
 
 function Categories({
   variant = "default",
+  homeCategories = null,
   selectedCategory = null,
   onSelectCategory,
 }) {
-  const { data, isError, isLoading, error } = useCategories();
+  const { data, isError, isLoading, error } = useCategories(homeCategories === null);
   const navigate = useNavigate();
-  console.log(data);
+  const { t } = useTranslation();
 
   const isShopVariant = variant === "shop";
 
-  if (isLoading) {
+  if (homeCategories === null && isLoading) {
     return (
       <Box
         sx={{
@@ -36,7 +38,7 @@ function Categories({
     );
   }
 
-  if (isError) {
+  if (homeCategories === null && isError) {
     return (
       <Typography
         color="error"
@@ -50,7 +52,7 @@ function Categories({
     );
   }
 
-  const categories = data?.response?.data ?? [];
+  const categories = homeCategories ?? data?.response?.data ?? [];
 
   const handleCategoryClick = (categoryId) => {
     if (isShopVariant) {
@@ -132,7 +134,7 @@ function Categories({
           onClick={handleAllClick}
           sx={getButtonStyles(selectedCategory === null)}
         >
-          All
+          {t("All")}
         </Button>
       )}
 
@@ -165,7 +167,7 @@ function Categories({
               border: "1px solid #E2E8F0",
               borderRadius: "12px",
               overflow: "hidden",
-              backgroundColor: "#FFFFFF",
+              backgroundColor: "background.paper",
               transition: "all 0.25s ease",
 
               "&:hover": {
@@ -188,6 +190,7 @@ function Categories({
               component="img"
               src={category.image}
               alt={category.name ?? "Category"}
+              loading="lazy"
               sx={{
                 display: "block",
                 width: "100%",
@@ -212,10 +215,15 @@ function Categories({
                 sx={{
                   fontSize: "14px",
                   fontWeight: 600,
-                  color: "#202124",
+                  color: "text.primary",
                 }}
               >
                 {category.name}
+                {category.productsCount != null && (
+                  <Typography component="span" display="block" color="text.secondary" fontSize="12px">
+                    {category.productsCount} {t("Products")}
+                  </Typography>
+                )}
               </Typography>
               <ArrowForwardIcon
                 className="category-arrow"
@@ -236,7 +244,7 @@ function Categories({
             fontSize: "14px",
           }}
         >
-          No categories available
+          {t("No categories available")}
         </Typography>
       )}
     </Box>

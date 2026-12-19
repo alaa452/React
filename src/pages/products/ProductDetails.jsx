@@ -34,10 +34,7 @@ export default function ProductDetails() {
 
   const { data, isError, isLoading, error } = useProduct(id);
 
-  const {
-    mutate: addToCart,
-    isPending: isAddingToCart,
-  } = useAddToCart();
+  const { mutate: addToCart, isPending: isAddingToCart } = useAddToCart();
 
   const [quantity, setQuantity] = useState(1);
   const [selectedTab, setSelectedTab] = useState(0);
@@ -181,7 +178,6 @@ one image will be displayed.
           </Typography>
         </Breadcrumbs>
 
-
         <Grid container spacing={{ xs: 4, md: 5 }}>
           {/* the pictures */}
           <Grid size={{ xs: 12, md: 7 }}>
@@ -195,7 +191,6 @@ one image will be displayed.
                 },
               }}
             >
-
               {productImages.length > 0 && (
                 <Box
                   sx={{
@@ -286,7 +281,6 @@ one image will be displayed.
             </Box>
           </Grid>
 
-
           <Grid size={{ xs: 12, md: 5 }}>
             <Box
               sx={{
@@ -295,7 +289,6 @@ one image will be displayed.
                 gap: "18px",
               }}
             >
-
               {product.category?.name && (
                 <Box>
                   <Typography
@@ -357,7 +350,6 @@ one image will be displayed.
                   ({reviews.length} Reviews)
                 </Typography>
               </Box>
-
 
               <Typography
                 sx={{
@@ -716,9 +708,7 @@ one image will be displayed.
                   Product Name
                 </Typography>
 
-                <Typography sx={{ p: "14px" }}>
-                  {product.name}
-                </Typography>
+                <Typography sx={{ p: "14px" }}>{product.name}</Typography>
 
                 <Typography
                   sx={{
@@ -730,9 +720,7 @@ one image will be displayed.
                   Price
                 </Typography>
 
-                <Typography sx={{ p: "14px" }}>
-                  ${product.price}
-                </Typography>
+                <Typography sx={{ p: "14px" }}>${product.price}</Typography>
 
                 <Typography
                   sx={{
