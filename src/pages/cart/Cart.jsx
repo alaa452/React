@@ -6,6 +6,7 @@ import {
   Divider,
   IconButton,
   Typography,
+  Skeleton,
 } from "@mui/material";
 
 import AddIcon from "@mui/icons-material/Add";
@@ -67,16 +68,64 @@ export default function Cart() {
 
   if (isLoading) {
     return (
-      <Box
-        sx={{
-          minHeight: "500px",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
-        <CircularProgress sx={{ color: "#004AC6" }} />
-      </Box>
+      <Container maxWidth="xl" sx={{ mt: "90px", mb: 5 }}>
+        <Skeleton width="30%" height={50} />
+
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: { xs: "column", lg: "row" },
+            gap: 4,
+            mt: 3,
+          }}
+        >
+          {/* Cart Items */}
+
+          <Box sx={{ flexGrow: 1, minWidth: 0 }}>
+            {[1, 2, 3].map((item) => (
+              <Box
+                key={item}
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 2,
+                  p: 2,
+                  mb: 2,
+                  border: "1px solid",
+                  borderColor: "divider",
+                  borderRadius: "14px",
+                }}
+              >
+                <Skeleton
+                  variant="rounded"
+                  width={80}
+                  height={80}
+                  sx={{ flexShrink: 0 }}
+                />
+
+                <Box sx={{ flexGrow: 1 }}>
+                  <Skeleton width="80%" height={25} />
+                  <Skeleton width="40%" height={25} />
+                </Box>
+
+                <Skeleton variant="rounded" width={60} height={35} />
+              </Box>
+            ))}
+          </Box>
+
+          {/* Order Summary */}
+
+          <Box sx={{ width: { xs: "100%", lg: "350px" } }}>
+            <Skeleton width="60%" height={40} />
+
+            <Skeleton width="100%" height={30} />
+            <Skeleton width="100%" height={30} />
+            <Skeleton width="70%" height={40} />
+
+            <Skeleton variant="rounded" height={48} sx={{ mt: 2 }} />
+          </Box>
+        </Box>
+      </Container>
     );
   }
 

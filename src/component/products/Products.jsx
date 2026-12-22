@@ -6,11 +6,11 @@ import {
   Card,
   CardContent,
   CardMedia,
-  CircularProgress,
   Grid,
   Chip,
   Rating,
   Typography,
+  Skeleton,
 } from "@mui/material";
 
 import { Link } from "react-router-dom";
@@ -123,21 +123,25 @@ export default function Products({
   // Loading status
   if (homeProducts === null && isLoading) {
     return (
-      <Box
-        sx={{
-          minHeight: "250px",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          width: "100%",
-        }}
-      >
-        <CircularProgress
-          sx={{
-            color: "#004AC6",
-          }}
-        />
-      </Box>
+      <Grid container spacing={{ xs: 2, md: 3 }}>
+        {Array.from({ length: initialLimit }).map((_, index) => (
+          <Grid key={index} size={{ xs: 12, sm: 6, md: 6, lg: 4 }}>
+            <Card sx={{ p: 2, borderRadius: "16px" }}>
+              <Skeleton
+                variant="rounded"
+                animation="wave"
+                sx={{
+                  height: { xs: 220, md: 240 },
+                }}
+              />
+
+              <Skeleton width="80%" height={30} />
+              <Skeleton width="50%" height={25} />
+              <Skeleton width="35%" height={40} />
+            </Card>
+          </Grid>
+        ))}
+      </Grid>
     );
   }
 

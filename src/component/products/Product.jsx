@@ -3,7 +3,7 @@ import React from 'react'
 export default function Product() {
 
     
-  return (
+return (
     <div>Product</div>
   )
 }

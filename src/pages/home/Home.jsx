@@ -10,8 +10,8 @@ import {
   ButtonBase,
   Container,
   Grid,
-  CircularProgress,
   Typography,
+  Skeleton,
 } from "@mui/material";
 
 import { useTranslation } from "react-i18next";
@@ -24,7 +24,7 @@ import supportCustomerIcon from "../../image/supportCustomerIcon.png";
 
 export default function Home() {
   const { t } = useTranslation();
-  const { data, isLoading, isError, refetch } = useHome(4,4);
+  const { data, isLoading, isError, refetch } = useHome(4, 4);
   const [bannerIndex, setBannerIndex] = useState(0);
 
   const banners = data?.banners ?? [];
@@ -63,16 +63,46 @@ export default function Home() {
 
   if (isLoading) {
     return (
-      <Box
-        sx={{
-          minHeight: "400px",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
-        <CircularProgress />
-      </Box>
+      <Container maxWidth="xl" sx={{ mt: "90px", mb: 5 }}>
+        {/* Banner Skeleton */}
+
+        <Skeleton
+          variant="rounded"
+          animation="wave"
+          sx={{
+            height: { xs: 250, md: 400 },
+            mb: 4,
+          }}
+        />
+
+        {/* Categories Skeleton */}
+
+        <Skeleton width="25%" height={40} />
+
+        <Grid container spacing={2} sx={{ mb: 4 }}>
+          {[1, 2, 3, 4, 5, 6].map((item) => (
+            <Grid key={item} size={{ xs: 6, sm: 4, md: 2 }}>
+              <Skeleton variant="rounded" height={150} animation="wave" />
+            </Grid>
+          ))}
+        </Grid>
+
+        {/* Products Skeleton */}
+
+        <Skeleton width="25%" height={40} />
+
+        <Grid container spacing={3}>
+          {[1, 2, 3, 4].map((item) => (
+            <Grid key={item} size={{ xs: 12, sm: 6, lg: 3 }}>
+              <Skeleton variant="rounded" height={240} animation="wave" />
+
+              <Skeleton width="80%" height={30} />
+              <Skeleton width="50%" height={25} />
+              <Skeleton width="35%" height={40} />
+            </Grid>
+          ))}
+        </Grid>
+      </Container>
     );
   }
 

@@ -22,6 +22,7 @@ import {
   Tab,
   Tabs,
   Typography,
+  Skeleton,
 } from "@mui/material";
 
 import { Link as RouterLink, useParams } from "react-router-dom";
@@ -42,16 +43,48 @@ export default function ProductDetails() {
 
   if (isLoading) {
     return (
-      <Box
-        sx={{
-          minHeight: "500px",
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-        }}
-      >
-        <CircularProgress sx={{ color: "#004AC6" }} />
-      </Box>
+      <Container maxWidth="xl" sx={{ mt: "90px", mb: 5 }}>
+        <Grid container spacing={4}>
+          {/* Product Image */}
+
+          <Grid size={{ xs: 12, md: 7 }}>
+            <Skeleton
+              variant="rounded"
+              animation="wave"
+              sx={{
+                height: {
+                  xs: 350,
+                  sm: 470,
+                  md: 560,
+                },
+              }}
+            />
+          </Grid>
+
+          {/* Product Information */}
+
+          <Grid size={{ xs: 12, md: 5 }}>
+            <Skeleton width="90%" height={50} />
+
+            <Skeleton width="45%" height={30} />
+
+            <Skeleton width="35%" height={60} />
+
+            <Skeleton width="100%" height={25} />
+            <Skeleton width="100%" height={25} />
+            <Skeleton width="75%" height={25} />
+
+            <Skeleton
+              variant="rounded"
+              width="40%"
+              height={40}
+              sx={{ mt: 3 }}
+            />
+
+            <Skeleton variant="rounded" height={48} sx={{ mt: 3 }} />
+          </Grid>
+        </Grid>
+      </Container>
     );
   }
 

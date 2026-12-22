@@ -1,10 +1,4 @@
-import {
-  Box,
-  Button,
-  ButtonBase,
-  CircularProgress,
-  Typography,
-} from "@mui/material";
+import { Box, Button, ButtonBase, Skeleton, Typography } from "@mui/material";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 
 import { useNavigate } from "react-router-dom";
@@ -28,13 +22,29 @@ function Categories({
     return (
       <Box
         sx={{
-          display: "flex",
-          justifyContent: "center",
+          display: isShopVariant ? "flex" : "grid",
+          flexDirection: "column",
+          gridTemplateColumns: {
+            xs: "repeat(2, 1fr)",
+            sm: "repeat(3, 1fr)",
+            md: "repeat(4, 1fr)",
+            lg: "repeat(5, 1fr)",
+            xl: "repeat(7, 1fr)",
+          },
+          gap: "12px",
           width: "100%",
-          py: "24px",
+          mt: "24px",
         }}
       >
-        <CircularProgress size={28} />
+        {[1, 2, 3, 4, 5, 6].map((item) => (
+          <Skeleton
+            key={item}
+            variant="rounded"
+            animation="wave"
+            height={isShopVariant ? 42 : 180}
+            sx={{ borderRadius: "10px" }}
+          />
+        ))}
       </Box>
     );
   }

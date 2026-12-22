@@ -16,6 +16,7 @@ import {
   TableHead,
   TableRow,
   Typography,
+  Skeleton,
 } from "@mui/material";
 
 import { useTranslation } from "react-i18next";
@@ -34,16 +35,65 @@ function Checkout() {
 
   if (isLoading) {
     return (
-      <Box
-        sx={{
-          minHeight: "400px",
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-        }}
-      >
-        <CircularProgress sx={{ color: "#004AC6" }} />
-      </Box>
+      <Container maxWidth="lg" sx={{ mt: "90px", mb: 5 }}>
+        <Skeleton width="30%" height={50} />
+        <Skeleton width="60%" height={25} />
+
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: { xs: "column", md: "row" },
+            gap: 4,
+            mt: 3,
+          }}
+        >
+          {/* Order Summary */}
+
+          <Box
+            sx={{
+              flexGrow: 1,
+              minWidth: 0,
+              border: "1px solid",
+              borderColor: "divider",
+              borderRadius: "12px",
+              p: 3,
+            }}
+          >
+            <Skeleton width="40%" height={40} />
+
+            {[1, 2, 3].map((item) => (
+              <Skeleton
+                key={item}
+                variant="rounded"
+                height={50}
+                sx={{ mb: 2 }}
+              />
+            ))}
+
+            <Skeleton width="40%" height={40} />
+          </Box>
+
+          {/* Payment Method */}
+
+          <Box
+            sx={{
+              width: { xs: "100%", md: "350px" },
+              border: "1px solid",
+              borderColor: "divider",
+              borderRadius: "12px",
+              p: 3,
+            }}
+          >
+            <Skeleton width="70%" height={40} />
+
+            <Skeleton variant="rounded" height={50} sx={{ mt: 2 }} />
+
+            <Skeleton width="60%" height={40} />
+
+            <Skeleton variant="rounded" height={48} sx={{ mt: 2 }} />
+          </Box>
+        </Box>
+      </Container>
     );
   }
 

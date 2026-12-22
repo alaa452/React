@@ -6,6 +6,7 @@ import {
   CircularProgress,
   TextField,
   Typography,
+  Skeleton,
 } from "@mui/material";
 
 import { useTranslation } from "react-i18next";
@@ -32,8 +33,7 @@ function ProfileInfo() {
 
       const response = await authAxiosInstance.get("/Profile");
 
-      const profileData =
-        response.data?.response ?? response.data;
+      const profileData = response.data?.response ?? response.data;
 
       setProfile(profileData);
 
@@ -66,17 +66,14 @@ function ProfileInfo() {
         email: email,
       });
 
-      setSuccessMessage(
-        t("Profile updated successfully"),
-      );
+      setSuccessMessage(t("Profile updated successfully"));
       toast.success(t("Profile updated successfully"));
       getProfile();
     } catch (error) {
       console.log(error);
       toast.error(t("Failed to update profile"));
       setErrorMessage(
-        error.response?.data?.message ||
-          t("Failed to update profile"),
+        error.response?.data?.message || t("Failed to update profile"),
       );
     } finally {
       setIsUpdating(false);
@@ -89,22 +86,52 @@ function ProfileInfo() {
 
   if (isLoading) {
     return (
-      <Box
-        sx={{
-          minHeight: "250px",
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-        }}
-      >
-        <CircularProgress sx={{ color: "#004AC6" }} />
+      <Box>
+        {/* Profile Header */}
+
+        <Skeleton width="45%" height={40} />
+
+        <Skeleton width="70%" height={25} />
+
+        {/* Profile Fields */}
+
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            gap: "20px",
+            maxWidth: "600px",
+            mt: 4,
+          }}
+        >
+          {[1, 2, 3, 4].map((item) => (
+            <Skeleton
+              key={item}
+              variant="rounded"
+              height={56}
+              animation="wave"
+            />
+          ))}
+
+          {/* Update Button */}
+
+          <Skeleton
+            variant="rounded"
+            height={48}
+            sx={{
+              width: {
+                xs: "100%",
+                sm: "180px",
+              },
+            }}
+          />
+        </Box>
       </Box>
     );
   }
 
   return (
     <Box>
-
       <Box sx={{ mb: "28px" }}>
         <Typography
           component="h2"
@@ -208,9 +235,7 @@ function ProfileInfo() {
           label={t("Email")}
           type="email"
           value={email}
-          onChange={(event) =>
-            setEmail(event.target.value)
-          }
+          onChange={(event) => setEmail(event.target.value)}
           fullWidth
           sx={{
             "& .MuiOutlinedInput-root": {
