@@ -31,7 +31,7 @@ function useCheckout() {
         });
 
         queryClient.invalidateQueries({
-          queryKey: ["profile"],
+          queryKey: ["profile-orders"],
         });
 
         toast.success(t("Order placed successfully"));
