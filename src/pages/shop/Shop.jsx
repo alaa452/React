@@ -15,7 +15,9 @@ import {
 } from "@mui/material";
 
 import NavigateNextIcon from "@mui/icons-material/NavigateNext";
-
+import FilterListIcon from "@mui/icons-material/FilterList";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import ExpandLessIcon from "@mui/icons-material/ExpandLess";
 import { Link as RouterLink, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
@@ -33,6 +35,7 @@ function Shop() {
   const [maxPrice, setMaxPrice] = useState("");
   const [sortBy, setSortBy] = useState("");
   const [order, setOrder] = useState("asc");
+  const [showFilters, setShowFilters] = useState(false);
 
   const [appliedFilters, setAppliedFilters] = useState({
     minPrice: "",
@@ -61,16 +64,14 @@ function Shop() {
       return;
     }
 
-    setSearchParams(
-      selectedCategory === null ? {} : { categoryId: selectedCategory },
-    );
-
     setAppliedFilters({
       minPrice,
       maxPrice,
       sortBy,
       order,
     });
+
+    setShowFilters(false);
   };
 
   const handleClearFilters = () => {
@@ -87,6 +88,12 @@ function Shop() {
       sortBy: "",
       order: "asc",
     });
+  };
+
+  const handleSelectCategory = (categoryId) => {
+    setSelectedCategory(categoryId);
+
+    setSearchParams(categoryId === null ? {} : { categoryId });
   };
 
   return (
@@ -161,8 +168,31 @@ function Shop() {
         >
           {/* Filters */}
 
+          <Button
+            variant="outlined"
+            fullWidth
+            startIcon={<FilterListIcon />}
+            endIcon={showFilters ? <ExpandLessIcon /> : <ExpandMoreIcon />}
+            onClick={() => setShowFilters(!showFilters)}
+            aria-expanded={showFilters}
+            aria-controls="shop-filters"
+            sx={{
+              display: {
+                xs: "flex",
+                lg: "none",
+              },
+              textTransform: "none",
+              justifyContent: "space-between",
+              borderRadius: "8px",
+              height: "48px",
+            }}
+          >
+            {t("Filters")}
+          </Button>
+
           <Box
             component="aside"
+            id="shop-filters"
             sx={{
               width: {
                 xs: "100%",
@@ -171,16 +201,17 @@ function Shop() {
 
               flexShrink: 0,
 
-              display: "flex",
+              display: {
+                xs: showFilters ? "flex" : "none",
+                lg: "flex",
+              },
+
               flexDirection: "column",
               gap: "24px",
-
               border: "1px solid",
               borderColor: "divider",
-
               borderRadius: "12px",
               padding: "24px",
-
               backgroundColor: "background.paper",
             }}
           >
@@ -391,30 +422,6 @@ function Shop() {
               </Select>
             </FormControl>
 
-            {/* Categories */}
-
-            <Box>
-              <Typography
-                sx={{
-                  mb: "12px",
-                  color: "text.secondary",
-                  fontSize: "14px",
-                  lineHeight: "16px",
-                  fontWeight: 500,
-                }}
-              >
-                {t("Categories")}
-              </Typography>
-
-              <Categories
-                variant="shop"
-                selectedCategory={selectedCategory}
-                onSelectCategory={setSelectedCategory}
-              />
-            </Box>
-
-            {/* Apply Filters */}
-
             <Button
               type="button"
               variant="contained"
@@ -443,6 +450,30 @@ function Shop() {
             >
               {t("Apply Filters")}
             </Button>
+
+            {/* Categories */}
+
+            <Box>
+              <Typography
+                sx={{
+                  mb: "12px",
+                  color: "text.secondary",
+                  fontSize: "14px",
+                  lineHeight: "16px",
+                  fontWeight: 500,
+                }}
+              >
+                {t("Categories")}
+              </Typography>
+
+              <Categories
+                variant="shop"
+                selectedCategory={selectedCategory}
+                onSelectCategory={handleSelectCategory}
+              />
+            </Box>
+
+            {/* Apply Filters */}
           </Box>
 
           {/* Products */}
@@ -456,6 +487,10 @@ function Shop() {
               display: "flex",
               flexDirection: "column",
               gap: "32px",
+              width: {
+                xs: "100%",
+                lg: "auto",
+              },
             }}
           >
             <Box
