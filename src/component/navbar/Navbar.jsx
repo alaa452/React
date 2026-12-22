@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { toast } from "sonner";
+
 import useAuthStore from "../../store/useAuthStore";
 import useCart from "../../hook/useCart";
 
@@ -14,6 +15,7 @@ import {
   IconButton,
   TextField,
   Typography,
+  Badge,
 } from "@mui/material";
 
 import MenuIcon from "@mui/icons-material/Menu";
@@ -22,6 +24,7 @@ import DarkModeIcon from "@mui/icons-material/DarkMode";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import LightModeIcon from "@mui/icons-material/LightMode";
 import LanguageIcon from "@mui/icons-material/Language";
+import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 
 import "./navbar.css";
 
@@ -36,13 +39,16 @@ export default function Navbar({ mode, handleTheme }) {
 
   const { data } = useCart();
 
-  const cartCount = data?.items?.length || 0;
+  const cartCount =
+    data?.items?.reduce((total, item) => {
+      return total + Number(item.count);
+    }, 0) || 0;
 
   const { t } = useTranslation();
 
   const handleLogout = () => {
     logout();
-    
+
     toast.success(t("Logout successful"));
 
     navigate("/login");
@@ -64,6 +70,15 @@ export default function Navbar({ mode, handleTheme }) {
     color: "text.secondary",
     fontSize: "14px",
     fontWeight: 500,
+  };
+
+  const iconStyle = {
+    color: "text.secondary",
+
+    "&:hover": {
+      color: "primary.main",
+      backgroundColor: "transparent",
+    },
   };
 
   const isActive = (path) => {
@@ -102,7 +117,7 @@ export default function Navbar({ mode, handleTheme }) {
                 xs: "20px",
                 md: "24px",
               },
-              color: "#004AC6",
+              color: "primary.main",
             }}
           >
             {t("KnowledgeShop")}
@@ -139,27 +154,16 @@ export default function Navbar({ mode, handleTheme }) {
             </Box>
 
             {token ? (
-              <>
-                <Box
-                  component={Link}
-                  to="/cart"
-                  sx={linkStyle}
-                  className={isActive("/cart")}
-                >
-                  {t("Cart")} ({cartCount})
-                </Box>
-
-                <Button
-                  onClick={handleLogout}
-                  sx={{
-                    ...linkStyle,
-                    textTransform: "none",
-                    padding: 0,
-                  }}
-                >
-                  {t("Logout")}
-                </Button>
-              </>
+              <Button
+                onClick={handleLogout}
+                sx={{
+                  ...linkStyle,
+                  textTransform: "none",
+                  padding: 0,
+                }}
+              >
+                {t("Logout")}
+              </Button>
             ) : (
               <>
                 <Box
@@ -197,35 +201,30 @@ export default function Navbar({ mode, handleTheme }) {
           >
             {/* Dark Mode */}
 
-            <IconButton
-              onClick={handleTheme}
-              sx={{
-                color: "text.secondary",
-
-                "&:hover": {
-                  color: "#004AC6",
-                  backgroundColor: "transparent",
-                },
-              }}
-            >
+            <IconButton onClick={handleTheme} sx={iconStyle}>
               {mode === "light" ? <DarkModeIcon /> : <LightModeIcon />}
             </IconButton>
 
             {/* Language */}
 
-            <IconButton
-              onClick={handleLanguage}
-              sx={{
-                color: "text.secondary",
-
-                "&:hover": {
-                  color: "#004AC6",
-                  backgroundColor: "transparent",
-                },
-              }}
-            >
+            <IconButton onClick={handleLanguage} sx={iconStyle}>
               <LanguageIcon />
             </IconButton>
+
+            {/* Cart */}
+
+            {token && (
+              <IconButton
+                component={Link}
+                to="/cart"
+                aria-label={t("Cart")}
+                sx={iconStyle}
+              >
+                <Badge badgeContent={cartCount} color="error" showZero>
+                  <ShoppingCartOutlinedIcon />
+                </Badge>
+              </IconButton>
+            )}
 
             {/* Profile */}
 
@@ -233,34 +232,51 @@ export default function Navbar({ mode, handleTheme }) {
               <IconButton
                 component={Link}
                 to="/profile"
-                sx={{
-                  color: "text.secondary",
-
-                  "&:hover": {
-                    color: "#004AC6",
-                    backgroundColor: "transparent",
-                  },
-                }}
+                aria-label={t("Profile")}
+                sx={iconStyle}
               >
                 <AccountCircleIcon />
               </IconButton>
             )}
           </Box>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile Icons */}
 
-          <IconButton
+          <Box
             sx={{
               display: {
                 xs: "flex",
                 md: "none",
               },
-              color: "text.primary",
+              alignItems: "center",
+              gap: 1,
             }}
-            onClick={() => setOpenMenu(!openMenu)}
           >
-            {openMenu ? <CloseIcon /> : <MenuIcon />}
-          </IconButton>
+            {/* Mobile Cart */}
+
+            {token && (
+              <IconButton
+                component={Link}
+                to="/cart"
+                aria-label={t("Cart")}
+                onClick={() => setOpenMenu(false)}
+                sx={{ color: "text.primary" }}
+              >
+                <Badge badgeContent={cartCount} color="error" showZero>
+                  <ShoppingCartOutlinedIcon />
+                </Badge>
+              </IconButton>
+            )}
+
+            {/* Mobile Menu Button */}
+
+            <IconButton
+              onClick={() => setOpenMenu(!openMenu)}
+              sx={{ color: "text.primary" }}
+            >
+              {openMenu ? <CloseIcon /> : <MenuIcon />}
+            </IconButton>
+          </Box>
         </Box>
 
         {/* Mobile Menu */}
@@ -277,9 +293,10 @@ export default function Navbar({ mode, handleTheme }) {
 
             position: "absolute",
             top: "100%",
+            left: 0,
+
             maxHeight: "80dvh",
             overflowY: "auto",
-            left: 0,
 
             width: "100%",
 
@@ -312,15 +329,6 @@ export default function Navbar({ mode, handleTheme }) {
 
           {token ? (
             <>
-              <Box
-                component={Link}
-                to="/cart"
-                sx={linkStyle}
-                onClick={() => setOpenMenu(false)}
-              >
-                {t("Cart")} ({cartCount})
-              </Box>
-
               <Box
                 component={Link}
                 to="/profile"
@@ -373,21 +381,11 @@ export default function Navbar({ mode, handleTheme }) {
               gap: 1,
             }}
           >
-            <IconButton
-              onClick={handleTheme}
-              sx={{
-                color: "text.secondary",
-              }}
-            >
+            <IconButton onClick={handleTheme} sx={iconStyle}>
               {mode === "light" ? <DarkModeIcon /> : <LightModeIcon />}
             </IconButton>
 
-            <IconButton
-              onClick={handleLanguage}
-              sx={{
-                color: "text.secondary",
-              }}
-            >
+            <IconButton onClick={handleLanguage} sx={iconStyle}>
               <LanguageIcon />
             </IconButton>
           </Box>
