@@ -462,6 +462,11 @@ i18n
           "Order placed successfully": "تم إنشاء الطلب بنجاح",
           "Checkout failed": "فشل إتمام الطلب",
           "Payment link not available": "رابط الدفع غير متوفر",
+
+          "Amount paid": "المبلغ المدفوع",
+          "Order number": "رقم الطلب",
+          "Failed to load orders": "فشل تحميل الطلبات",
+          paid: "مدفوع",
         },
       },
     },

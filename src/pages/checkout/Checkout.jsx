@@ -64,39 +64,13 @@ function Checkout() {
   const items = data?.items ?? [];
 
   const handleCheckout = () => {
-    if (paymentMethod === "") {
+    if (paymentMethod === "" || isPending || items.length === 0) {
       return;
     }
 
-    checkoutMutate(
-      {
-        paymentMethod: paymentMethod,
-      },
-      {
-        onSuccess: () => {
-          const oldOrders =
-            JSON.parse(localStorage.getItem("orders")) || [];
-
-          const newOrder = {
-            id: Date.now(),
-            paymentMethod: paymentMethod,
-            date: new Date().toLocaleString(),
-            items: data.items,
-            totalPrice: data.items.reduce(
-              (total, item) => total + Number(item.totalPrice),
-              0,
-            ),
-          };
-
-          const updatedOrders = [...oldOrders, newOrder];
-
-          localStorage.setItem(
-            "orders",
-            JSON.stringify(updatedOrders),
-          );
-        },
-      },
-    );
+    checkoutMutate({
+      paymentMethod: paymentMethod,
+    });
   };
 
   return (
@@ -215,17 +189,11 @@ function Checkout() {
                 <TableBody>
                   {items.map((item) => (
                     <TableRow key={item.id}>
-                      <TableCell>
-                        {item.productName}
-                      </TableCell>
+                      <TableCell>{item.productName}</TableCell>
 
-                      <TableCell>
-                        ${item.price}
-                      </TableCell>
+                      <TableCell>${item.price}</TableCell>
 
-                      <TableCell align="center">
-                        {item.count}
-                      </TableCell>
+                      <TableCell align="center">{item.count}</TableCell>
 
                       <TableCell
                         sx={{
@@ -297,9 +265,7 @@ function Checkout() {
                 id="payment-method"
                 value={paymentMethod}
                 label={t("Payment Method")}
-                onChange={(event) =>
-                  setPaymentMethod(event.target.value)
-                }
+                onChange={(event) => setPaymentMethod(event.target.value)}
                 sx={{
                   height: "50px",
                   borderRadius: "8px",
@@ -309,13 +275,9 @@ function Checkout() {
                   },
                 }}
               >
-                <MenuItem value="cash">
-                  {t("Cash")}
-                </MenuItem>
+                <MenuItem value="cash">{t("Cash")}</MenuItem>
 
-                <MenuItem value="Visa">
-                  {t("Visa")}
-                </MenuItem>
+                <MenuItem value="Visa">{t("Visa")}</MenuItem>
               </Select>
             </FormControl>
 
@@ -323,7 +285,7 @@ function Checkout() {
               type="button"
               variant="contained"
               fullWidth
-              disabled={paymentMethod === "" || isPending}
+              disabled={paymentMethod === "" || isPending || items.length === 0}
               onClick={handleCheckout}
               sx={{
                 height: "48px",

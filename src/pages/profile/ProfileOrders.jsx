@@ -1,21 +1,51 @@
-import { Box, Typography } from "@mui/material";
+import {
+  Box,
+  Typography,
+  Skeleton,
+  Chip,
+} from "@mui/material";
 
 import { useTranslation } from "react-i18next";
+import useProfile from "../../hook/useProfile";
 
 function ProfileOrders() {
   const { t } = useTranslation();
 
-  const orders =
-    JSON.parse(localStorage.getItem("orders")) || [];
+  const { data, isLoading, isError } = useProfile();
+
+  if (isLoading) {
+    return (
+      <Box>
+        <Skeleton width="40%" height={40} />
+
+        {[1, 2, 3].map((item) => (
+          <Skeleton
+            key={item}
+            variant="rounded"
+            height={130}
+            sx={{ mt: 2 }}
+          />
+        ))}
+      </Box>
+    );
+  }
+
+  if (isError || !Array.isArray(data?.orders)) {
+    return (
+      <Typography color="error">
+        {t("Failed to load orders")}
+      </Typography>
+    );
+  }
+
+  const orders = data.orders;
 
   return (
     <Box>
       <Typography
-        component="h2"
         sx={{
           fontSize: "24px",
           fontWeight: 700,
-          color: "text.primary",
           mb: "8px",
         }}
       >
@@ -23,11 +53,8 @@ function ProfileOrders() {
       </Typography>
 
       <Typography
-        sx={{
-          color: "text.secondary",
-          fontSize: "14px",
-          mb: "28px",
-        }}
+        color="text.secondary"
+        sx={{ mb: "28px" }}
       >
         {t("View your previous orders")}
       </Typography>
@@ -37,32 +64,17 @@ function ProfileOrders() {
           sx={{
             p: "40px",
             textAlign: "center",
-
             border: "1px solid",
             borderColor: "divider",
-
             borderRadius: "12px",
-
             backgroundColor: "background.paper",
           }}
         >
-          <Typography
-            sx={{
-              fontSize: "18px",
-              fontWeight: 600,
-              color: "text.primary",
-            }}
-          >
+          <Typography fontWeight={600}>
             {t("No orders yet")}
           </Typography>
 
-          <Typography
-            sx={{
-              mt: "6px",
-              color: "text.secondary",
-              fontSize: "14px",
-            }}
-          >
+          <Typography color="text.secondary">
             {t("You have not placed any orders yet")}
           </Typography>
         </Box>
@@ -79,12 +91,9 @@ function ProfileOrders() {
               key={order.id}
               sx={{
                 p: "20px",
-
                 border: "1px solid",
                 borderColor: "divider",
-
                 borderRadius: "12px",
-
                 backgroundColor: "background.paper",
               }}
             >
@@ -92,88 +101,39 @@ function ProfileOrders() {
                 sx={{
                   display: "flex",
                   justifyContent: "space-between",
-                  mb: "16px",
+                  alignItems: "center",
+                  flexWrap: "wrap",
+                  gap: 2,
+                  mb: 2,
                 }}
               >
-                <Box>
-                  <Typography
-                    sx={{
-                      fontWeight: 700,
-                      fontSize: "16px",
-                      color: "text.primary",
-                    }}
-                  >
-                    {t("Order")} #{order.id}
-                  </Typography>
-
-                  <Typography
-                    sx={{
-                      color: "text.secondary",
-                      fontSize: "13px",
-                      mt: "4px",
-                    }}
-                  >
-                    {order.date}
-                  </Typography>
-                </Box>
-
-                <Typography
-                  sx={{
-                    color: "#004AC6",
-                    fontSize: "18px",
-                    fontWeight: 700,
-                  }}
-                >
-                  ${order.totalPrice}
+                <Typography fontWeight={700}>
+                  {t("Order number")} #{order.id}
                 </Typography>
+
+                <Chip
+                  label={t(order.paymentStatus)}
+                  color={
+                    order.paymentStatus === "paid"
+                      ? "success"
+                      : "default"
+                  }
+                />
               </Box>
+
+              <Typography color="text.secondary">
+                {t("Amount paid")}
+              </Typography>
 
               <Typography
                 sx={{
-                  fontSize: "14px",
-                  mb: "14px",
-                  color: "text.primary",
+                  fontSize: "20px",
+                  fontWeight: 700,
+                  color: "primary.main",
                 }}
               >
-                {t("Payment")}:{" "}
-                {order.paymentMethod === "cash"
-                  ? t("Cash")
-                  : t("Visa")}
+                ${order.amountPaid}
               </Typography>
-
-              {order.items.map((item, index) => (
-                <Box
-                  key={index}
-                  sx={{
-                    display: "flex",
-                    justifyContent: "space-between",
-
-                    py: "10px",
-
-                    borderTop: "1px solid",
-                    borderColor: "divider",
-                  }}
-                >
-                  <Typography
-                    sx={{
-                      fontSize: "14px",
-                      color: "text.primary",
-                    }}
-                  >
-                    {item.productName} × {item.count}
-                  </Typography>
-
-                  <Typography
-                    sx={{
-                      fontSize: "14px",
-                      fontWeight: 600,
-                      color: "text.primary",
-                    }}
-                  >
-                    ${item.totalPrice}
-                  </Typography>
-                </Box>
-              ))}
             </Box>
           ))}
         </Box>
