@@ -222,6 +222,9 @@ i18n
           "No products found": "No products found",
           "Try changing the selected category or price range.":
             "Try changing the selected category or price range.",
+
+          "Login successful": "Login successful",
+          "Login failed": "Login failed",
         },
       },
 
@@ -435,6 +438,30 @@ i18n
           "No products found": "لا توجد منتجات",
           "Try changing the selected category or price range.":
             "حاول تغيير الفئة المحددة أو نطاق السعر.",
+
+          "Login successful": "تم تسجيل الدخول بنجاح",
+          "Login failed": "فشل تسجيل الدخول",
+
+          "Registration successful": "تم إنشاء الحساب بنجاح",
+          "Registration failed": "فشل إنشاء الحساب",
+
+          "Logout successful": "تم تسجيل الخروج بنجاح",
+
+          "Product added to cart": "تمت إضافة المنتج إلى السلة",
+          "Failed to add product to cart": "فشل إضافة المنتج إلى السلة",
+
+          "Product removed from cart": "تم حذف المنتج من السلة",
+          "Failed to remove product from cart": "فشل حذف المنتج من السلة",
+
+          "Quantity updated successfully": "تم تحديث الكمية بنجاح",
+          "Failed to update quantity": "فشل تحديث الكمية",
+
+          "Reset code sent": "تم إرسال رمز التحقق",
+          "Password changed successfully": "تم تغيير كلمة المرور بنجاح",
+
+          "Order placed successfully": "تم إنشاء الطلب بنجاح",
+          "Checkout failed": "فشل إتمام الطلب",
+          "Payment link not available": "رابط الدفع غير متوفر",
         },
       },
     },

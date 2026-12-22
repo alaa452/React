@@ -10,10 +10,12 @@ import {
 } from "@mui/material";
 
 import axios from "axios";
-
+import { toast } from "sonner";
+import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router-dom";
 
 function ResetPassword() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -29,76 +31,74 @@ function ResetPassword() {
   const [successMessage, setSuccessMessage] = useState("");
 
   const handleSubmit = async (event) => {
-  event.preventDefault();
+    event.preventDefault();
 
-  setErrorMessage("");
-  setSuccessMessage("");
+    setErrorMessage("");
+    setSuccessMessage("");
 
-  if (
-    email.trim() === "" ||
-    code.trim() === "" ||
-    newPassword.trim() === "" ||
-    confirmPassword.trim() === ""
-  ) {
-    setErrorMessage("Please fill in all fields.");
-    return;
-  }
-
-  if (newPassword !== confirmPassword) {
-    setErrorMessage("Passwords do not match.");
-    return;
-  }
-
-  try {
-    setIsSubmitting(true);
-
-    const response = await axios.patch(
-      `${import.meta.env.VITE_BURL}/auth/Account/ResetPassword`,
-      {
-        code: code.trim(),
-        newPassword: newPassword,
-        email: email.trim(),
-      },
-    );
-
-    console.log("Reset password response:", response.data);
-
-    setSuccessMessage(
-      "Your password has been changed successfully.",
-    );
-
-    setTimeout(() => {
-      navigate("/login");
-    }, 1500);
-  } catch (error) {
-    console.log("Reset password error:", error.response?.data);
-
-    const responseData = error.response?.data;
-
-    let message = "Reset password failed. Please try again.";
-
-    if (typeof responseData === "string") {
-      message = responseData;
-    } else if (responseData?.message) {
-      message = responseData.message;
-    } else if (responseData?.error) {
-      message = responseData.error;
-    } else if (Array.isArray(responseData?.errors)) {
-      message = responseData.errors.join(", ");
-    } else if (
-      responseData?.errors &&
-      typeof responseData.errors === "object"
+    if (
+      email.trim() === "" ||
+      code.trim() === "" ||
+      newPassword.trim() === "" ||
+      confirmPassword.trim() === ""
     ) {
-      message = Object.values(responseData.errors)
-        .flat()
-        .join(", ");
+      setErrorMessage("Please fill in all fields.");
+      return;
     }
 
-    setErrorMessage(message);
-  } finally {
-    setIsSubmitting(false);
-  }
-};
+    if (newPassword !== confirmPassword) {
+      setErrorMessage("Passwords do not match.");
+      return;
+    }
+
+    try {
+      setIsSubmitting(true);
+
+      const response = await axios.patch(
+        `${import.meta.env.VITE_BURL}/auth/Account/ResetPassword`,
+        {
+          code: code.trim(),
+          newPassword: newPassword,
+          email: email.trim(),
+        },
+      );
+
+      console.log("Reset password response:", response.data);
+
+      setSuccessMessage("Your password has been changed successfully.");
+      toast.success(t("Password changed successfully"));
+      setTimeout(() => {
+        navigate("/login");
+      }, 1500);
+    } catch (error) {
+      console.log("Reset password error:", error.response?.data);
+
+      const responseData = error.response?.data;
+
+      let message = "Reset password failed. Please try again.";
+
+      if (typeof responseData === "string") {
+        message = responseData;
+      } else if (responseData?.message) {
+        message = responseData.message;
+      } else if (responseData?.error) {
+        message = responseData.error;
+      } else if (Array.isArray(responseData?.errors)) {
+        message = responseData.errors.join(", ");
+      } else if (
+        responseData?.errors &&
+        typeof responseData.errors === "object"
+      ) {
+        message = Object.values(responseData.errors).flat().join(", ");
+      }
+
+      setErrorMessage(message);
+      toast.error(message);
+    } finally {
+      setIsSubmitting(false);
+      
+    }
+  };
 
   return (
     <Box

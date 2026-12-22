@@ -499,7 +499,7 @@ function Shop() {
             <Products
               key={JSON.stringify([categoryId, appliedFilters])}
               showHeader={false}
-              initialLimit={2}
+              initialLimit={10}
               productsPerClick={4}
               showMoreButton
               selectedCategory={categoryId}

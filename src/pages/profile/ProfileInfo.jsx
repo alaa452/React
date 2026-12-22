@@ -9,7 +9,7 @@ import {
 } from "@mui/material";
 
 import { useTranslation } from "react-i18next";
-
+import { toast } from "sonner";
 import authAxiosInstance from "../../api/authAxiosInstance";
 
 function ProfileInfo() {
@@ -69,11 +69,11 @@ function ProfileInfo() {
       setSuccessMessage(
         t("Profile updated successfully"),
       );
-
+      toast.success(t("Profile updated successfully"));
       getProfile();
     } catch (error) {
       console.log(error);
-
+      toast.error(t("Failed to update profile"));
       setErrorMessage(
         error.response?.data?.message ||
           t("Failed to update profile"),

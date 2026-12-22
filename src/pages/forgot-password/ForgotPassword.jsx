@@ -12,11 +12,13 @@ import {
 } from "@mui/material";
 
 import axios from "axios";
-
 import { Link as RouterLink } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
+import { toast } from "sonner";
+import { useTranslation } from "react-i18next";
 
 function ForgotPassword() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   const [email, setEmail] = useState("");
@@ -42,6 +44,8 @@ function ForgotPassword() {
         email: email,
       });
 
+      toast.success(t("Reset code sent"));
+
       navigate("/reset-password", {
         state: {
           email: email,
@@ -53,6 +57,8 @@ function ForgotPassword() {
         "Something went wrong. Please try again.";
 
       setErrorMessage(message);
+
+      toast.error(message);
     } finally {
       setIsSubmitting(false);
     }

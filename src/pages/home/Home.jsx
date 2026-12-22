@@ -24,7 +24,7 @@ import supportCustomerIcon from "../../image/supportCustomerIcon.png";
 
 export default function Home() {
   const { t } = useTranslation();
-  const { data, isLoading, isError, refetch } = useHome();
+  const { data, isLoading, isError, refetch } = useHome(4,4);
   const [bannerIndex, setBannerIndex] = useState(0);
 
   const banners = data?.banners ?? [];

@@ -1,5 +1,5 @@
 import { useState } from "react";
-
+import { toast } from "sonner";
 import {
   Box,
   Button,
@@ -53,8 +53,10 @@ export default function Register() {
         formData,
       );
 
+      toast.success(t("Registration successful"));
       navigate("/login");
     } catch (error) {
+      toast.error(t("Registration failed"));
       const responseErrors = error.response?.data?.errors;
 
       if (Array.isArray(responseErrors)) {

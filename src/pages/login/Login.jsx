@@ -1,5 +1,5 @@
 import { useState } from "react";
-
+import { toast } from "sonner";
 import {
   Box,
   Button,
@@ -54,7 +54,7 @@ export default function Login() {
       );
 
       setToken(response.data.accessToken);
-
+      toast.success(t("Login successful"));
       navigate("/");
     } catch (error) {
       const message =
@@ -63,6 +63,7 @@ export default function Login() {
         t("Login failed");
 
       setServerErrors([message]);
+      toast.error(message);
     }
   };
 

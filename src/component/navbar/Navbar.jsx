@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
-
+import { toast } from "sonner";
 import useAuthStore from "../../store/useAuthStore";
 import useCart from "../../hook/useCart";
 
@@ -42,6 +42,9 @@ export default function Navbar({ mode, handleTheme }) {
 
   const handleLogout = () => {
     logout();
+    
+    toast.success(t("Logout successful"));
+
     navigate("/login");
     setOpenMenu(false);
   };
